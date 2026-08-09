@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELI5 Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="head">
+        <span class="logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7V16h5.4v-.5c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3Z"
+              fill="none"
+              stroke="white"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <h1>ELI5 Settings</h1>
+      </header>
+
+      <p class="intro">
+        Connect your Azure OpenAI (Foundry) model. Your API key is stored only in
+        this browser via <code>chrome.storage.local</code> and is sent directly to
+        your Azure endpoint.
+      </p>
+
+      <section class="onboarding">
+        <h2>Get started in 4 steps</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-title">Deploy a model in Azure AI Foundry</span>
+            <span class="step-desc">Create (or open) an Azure OpenAI resource and deploy a chat model. Note its <strong>deployment name</strong>.</span>
+          </li>
+          <li>
+            <span class="step-title">Copy your Responses endpoint</span>
+            <span class="step-desc">It looks like <code>https://&lt;resource&gt;.cognitiveservices.azure.com/openai/responses?api-version=…</code></span>
+          </li>
+          <li>
+            <span class="step-title">Copy an API key</span>
+            <span class="step-desc">From <em>Keys and Endpoint</em> in your Azure resource. It stays on this device.</span>
+          </li>
+          <li>
+            <span class="step-title">Paste below, Save, then Test connection</span>
+            <span class="step-desc">Then select any word on a page → right-click → <strong>Explain with ELI5</strong>.</span>
+          </li>
+        </ol>
+      </section>
+
+      <form id="form">
+        <label>
+          <span class="lbl">Endpoint URL</span>
+          <input
+            type="url"
+            id="endpoint"
+            placeholder="https://your-resource.cognitiveservices.azure.com/openai/responses?api-version=2025-04-01-preview"
+            required
+          />
+          <small
+            >Full Azure OpenAI <strong>Responses API</strong> URL, including the
+            <code>?api-version=…</code> query string.</small
+          >
+        </label>
+
+        <label>
+          <span class="lbl">Deployment / Model name</span>
+          <input type="text" id="model" placeholder="gpt-5.4-nano" required />
+          <small>The deployment name of your model in Azure AI Foundry.</small>
+        </label>
+
+        <label>
+          <span class="lbl">API Key</span>
+          <div class="key-row">
+            <input
+              type="password"
+              id="apiKey"
+              placeholder="Your Azure OpenAI API key"
+              required
+            />
+            <button type="button" id="toggleKey" class="ghost">Show</button>
+          </div>
+          <small>Stored locally in this browser. Never synced or shared.</small>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="primary">Save</button>
+          <button type="button" id="testBtn" class="secondary">
+            Test connection
+          </button>
+        </div>
+
+        <div id="status" class="status hidden"></div>
+      </form>
+
+      <hr class="divider" />
+
+      <section class="prefs-section">
+        <h2>Preferences</h2>
+
+        <div class="pref-row">
+          <div class="pref-label">
+            <span class="lbl">Default explanation depth</span>
+            <small>How detailed new explanations are. You can change this per answer in the panel.</small>
+          </div>
+          <div id="depthSeg" class="depth-seg" role="group" aria-label="Default depth">
+            <button type="button" class="seg" data-depth="simpler">Simpler</button>
+            <button type="button" class="seg" data-depth="standard">Standard</button>
+            <button type="button" class="seg" data-depth="deeper">Deeper</button>
+          </div>
+        </div>
+
+        <div class="pref-row">
+          <div class="pref-label">
+            <span class="lbl">Theme</span>
+            <small>Follows your system by default.</small>
+          </div>
+          <select id="theme" class="select">
+            <option value="system">System</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+
+        <div class="pref-row">
+          <label class="check">
+            <input type="checkbox" id="telemetry" />
+            <span>
+              <span class="lbl">Local usage insights</span>
+              <small>Count how you use ELI5 to show the stats below. Opt-in and <strong>never leaves this device</strong>.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <hr class="divider" />
+
+      <section class="insights-section">
+        <h2>Usage insights</h2>
+        <p class="muted" id="insightsNote">
+          Turn on <em>Local usage insights</em> above to start counting. Nothing is ever sent anywhere.
+        </p>
+        <div id="metricsGrid" class="metrics-grid hidden"></div>
+        <button type="button" id="resetMetricsBtn" class="secondary hidden">Reset insights</button>
+      </section>
+
+      <hr class="divider" />
+
+      <section class="history-section">
+        <h2>Search history</h2>
+        <p class="muted">
+          The last 10 lookups are stored locally in this browser. You can clear
+          them at any time.
+        </p>
+        <button type="button" id="clearHistoryBtn" class="secondary">
+          Clear search history
+        </button>
+        <button type="button" id="clearPinnedBtn" class="secondary">
+          Clear pinned glossary
+        </button>
+        <div id="historyStatus" class="status hidden"></div>
+      </section>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
