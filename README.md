@@ -4,6 +4,14 @@ A Chromium (Chrome/Edge) browser extension that turns any word or phrase on a we
 
 Powered by your own Azure OpenAI (Microsoft Foundry) model, so your data and API key stay under your control.
 
+![ELI5's side panel next to an article, explaining "OAuth" from a simple analogy to the technical detail](docs/screenshots/in-context.png)
+
+<p align="center">
+  <img src="docs/screenshots/panel.png" alt="The ELI5 side panel with depth controls and a five-part explanation" width="360">
+</p>
+
+More about why I built it: [ananddeshpande.in/projects/eli5](https://ananddeshpande.in/projects/eli5/)
+
 ---
 
 ## Features
