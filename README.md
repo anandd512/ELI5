@@ -88,7 +88,7 @@ The case study: [ananddeshpande.in/projects/eli5](https://ananddeshpande.in/proj
 
 1. Open `chrome://extensions` (or `edge://extensions`).
 2. Enable **Developer mode** (top‑right).
-3. Click **Load unpacked** and select this project folder (`c:\Projects\ELI5`).
+3. Click **Load unpacked** and select this project folder (the one containing `manifest.json`).
 4. The **ELI5** lightbulb icon appears in your toolbar.
 
 ### 2. Configure your model
